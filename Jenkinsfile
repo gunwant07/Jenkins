@@ -2,30 +2,29 @@ pipeline {
     agent any
 
     stages {
-        stage('Git Checkout') {
+        stage('Clone') {
             steps {
                 git branch: 'main', credentialsId: 'tokyo', url: 'https://github.com/gunwant07/database-connection.git'
             }
         }
 
-        stage('List Files') {
+        stage('S') {
             steps {
-                echo 'Listing files in workspace...'
+                echo 'Listing files...'
                 sh 'ls -la'
             }
         }
 
         stage('Sleep') {
             steps {
-                echo 'Sleeping for 5 seconds...'
                 sleep time: 5, unit: 'SECONDS'
             }
         }
 
-        stage('Run index.js') {
+        stage('Run') {
             steps {
-                echo 'Running index.js...'
-                sh 'node index.js'
+                echo 'Running app.js from src folder...'
+                sh 'node src/app.js'
             }
         }
     }
