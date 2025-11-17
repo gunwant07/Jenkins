@@ -4,29 +4,29 @@ pipeline {
     stages {
         stage('Clone') {
             steps {
-                git branch: 'main', credentialsId: 'tokyo', url: 'https://github.com/gunwant07/database-connection.git'
+                git branch: 'main', credentialsId: 'tokyo', url: 'https://github.com/gunwant07/hello-node.git'
             }
         }
 
-        stage('S') {
+        stage('List Files') {
             steps {
-                echo 'Listing files...'
+                echo 'Listing files in workspace...'
                 sh 'ls -la'
             }
         }
 
         stage('Sleep') {
             steps {
-                sleep time: 5, unit: 'SECONDS'
+                sleep time: 3, unit: 'SECONDS'
             }
         }
 
         stage('Run') {
             steps {
-                echo 'Installing dependencies and running app.js...'
+                echo 'Installing dependencies and running index.js...'
                 sh '''
                     npm install
-                    node src/app.js
+                    node index.js
                 '''
             }
         }
