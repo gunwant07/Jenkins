@@ -23,8 +23,11 @@ pipeline {
 
         stage('Run') {
             steps {
-                echo 'Running app.js from src folder...'
-                sh 'node src/app.js'
+                echo 'Installing dependencies and running app.js...'
+                sh '''
+                    npm install
+                    node src/app.js
+                '''
             }
         }
     }
