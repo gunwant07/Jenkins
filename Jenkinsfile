@@ -2,16 +2,16 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = 'flask-app'
-        ZIP_FILE = 'flask-app.zip'
+        IMAGE_NAME = 'node-app'
+        ZIP_FILE = 'node-app.zip'
         UNZIP_DIR = 'unzipped'
-        BUILD_CONTEXT = "${UNZIP_DIR}/flask-app"
+        BUILD_CONTEXT = "${UNZIP_DIR}/node-app"
     }
 
     stages {
         stage('Clone Repository') {
             steps {
-                git url: 'https://github.com/gunwant07/python-flask.git', branch: 'master'
+                git url: 'https://github.com/gunwant07/node-app.git', branch: 'master'
             }
         }
 
@@ -45,7 +45,7 @@ pipeline {
 
         stage('Run Container') {
             steps {
-                sh 'docker run -d -p 5000:5000 --name flask-app-container $IMAGE_NAME'
+                sh 'docker run -d -p 3000:3000 --name node-app-container $IMAGE_NAME'
             }
         }
     }
